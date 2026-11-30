@@ -259,4 +259,6 @@ p:last-child{margin-bottom:0;}
 .foot .legal a{color:var(--mute); text-decoration-color:rgba(156,149,138,.4);}
 .foot .legal a:hover{color:var(--cream);}
 .foot .legal a[aria-current="page"]{color:var(--cream-2);}
+.foot .legal a + a{margin-left:22px;}
+.legal-sec .body p a{white-space:normal;}
 @media (max-width:560px){ .legal-sec .facts div{grid-template-columns:1fr;} }
