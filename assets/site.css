@@ -125,6 +125,10 @@ p:last-child{margin-bottom:0;}
 .fees dd{margin:0; font-family:var(--serif); font-weight:350; font-size:30px; line-height:1; color:var(--cream); white-space:nowrap;
   font-variant-numeric:lining-nums tabular-nums;}
 .fees dd.word{font-family:var(--body); font-weight:300; font-size:15.5px; color:var(--cream); white-space:normal; text-align:right; max-width:16ch; line-height:1.5;}
+.fees dd small{font-family:var(--body); font-weight:300; font-size:13.5px; color:var(--cream-2); letter-spacing:.01em;}
+.fees-h{font-size:clamp(19px,1.5vw,22px); margin:0 0 14px;}
+.fees + .fees-h{margin-top:22px;}
+.fees + .fees-h + .fees{margin-bottom:18px;}
 
 /* about */
 .facts{margin:34px 0 0; border-top:1px solid var(--hair-2);}
