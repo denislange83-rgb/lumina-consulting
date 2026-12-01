@@ -128,6 +128,9 @@ p:last-child{margin-bottom:0;}
 .foot .brand svg{height:46px; opacity:.85;}
 .foot p{margin:0; text-align:right;}
 
+@media (max-width:1180px){
+  .navlinks{gap:22px;}   /* seven links: tighter spacing so Contact stays on screen down to 901px */
+}
 @media (max-width:900px){
   .grid{grid-template-columns:1fr; gap:22px;}
   .side p{max-width:none;}
