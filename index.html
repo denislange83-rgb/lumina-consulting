@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=2026-12-01e">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-01g">
 <script>document.documentElement.classList.add("js");
 /* hero picture behind the headline: the low-sun loop (C); ?hero=none shows the page without it */
 (function(){if(!/[?&]hero=none(?:&|$)/.test(location.search))document.documentElement.setAttribute("data-hero","c");})();</script>
@@ -296,6 +296,26 @@
   addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener("resize", frame);
   frame();
+
+  // Jumps to a section: the bar is made compact first, so the browser measures the jump with the bar's
+  // final height (otherwise the bar shrinks during the jump and the section lands 34 px too low).
+  function compact() {
+    if (nav.classList.contains("stuck")) return;
+    nav.classList.add("snap", "stuck"); void nav.offsetHeight; nav.classList.remove("snap");
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'), id = a && a.getAttribute("href").slice(1);
+    if (id && document.getElementById(id)) compact();
+  });
+  // Arriving with a section address (e.g. privacy.html#portal from the portal): compact before the browser jumps,
+  // then correct once more after loading in case the jump was made earlier.
+  var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) {
+    compact();
+    addEventListener("load", function () { setTimeout(function () {
+      if (scrollY > 8 && Math.abs(target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0)) > 2) { compact(); target.scrollIntoView({ behavior: "instant", block: "start" }); }
+    }, 0); });
+  }
 
   // content settles into place as it comes into view; list rows follow one after another
   [].forEach.call(document.querySelectorAll(".scope, .spec"), function (list) {

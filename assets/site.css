@@ -46,6 +46,7 @@ main,.foot,.nav{position:relative; z-index:1;}
 .brand{display:block; flex:none; text-decoration:none;}
 .brand svg{display:block; height:62px; width:auto; transition:height .2s ease;}
 .nav.stuck .brand svg{height:48px;}
+.nav.snap,.nav.snap .brand svg{transition:none;}   /* compact at once before a jump to a section */
 .navlinks{display:flex; align-items:center; gap:34px;}
 .navlinks a{color:var(--cream-2); text-decoration:none; font-size:14px; letter-spacing:.02em; white-space:nowrap;}
 .navlinks a:hover{color:var(--cream);}
@@ -140,6 +141,7 @@ p:last-child{margin-bottom:0;}
   .navlinks{gap:16px;}   /* keeps the two buttons inside the page margin between 901 and 1000px */
 }
 @media (max-width:900px){
+  .sec[id]{scroll-margin-top:70px;}   /* smaller section padding here: stop just below the compact bar */
   .grid{grid-template-columns:1fr; gap:22px;}
   .side p{max-width:none;}
   .navlinks a:not(.contact):not(.login){display:none;}
