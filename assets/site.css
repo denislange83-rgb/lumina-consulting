@@ -103,6 +103,20 @@ p:last-child{margin-bottom:0;}
 .spec dt{color:var(--cream); font-weight:400; font-size:15.5px;}
 .spec dd{margin:6px 0 0; font-size:15px; line-height:1.65;}
 .spec + p{margin-top:8px; padding-top:22px; border-top:1px solid var(--hair);}
+/* client portal: two screenshots, the findings list resting on the lower right of the overview (over its map panel).
+   Overlap 80 px: padding = findings height (46.5 % x 1292/2096 = 28.7 % of the width) - 80 px - caption block (36 px). */
+.shots{position:relative; margin:clamp(40px,5vw,64px) 0 0; padding-bottom:calc(28.7% - 116px);}
+.shots img{display:block; width:100%; height:auto; border-radius:6px; border:1px solid var(--hair-2); background:#1C2433;
+  box-shadow:0 28px 70px -30px rgba(0,0,0,.8),0 10px 26px -14px rgba(0,0,0,.55);}
+.shots .main{width:86%;}
+.shots .detail{position:absolute; right:0; bottom:0; width:46.5%; transition-delay:.18s;}
+.shots figcaption{width:40%; margin:16px 0 0; font-size:13px; line-height:1.55; color:var(--mute);}
+@media (max-width:900px){
+  .shots{display:flex; flex-direction:column; padding-bottom:0;}
+  .shots .main{order:1; width:100%;}
+  .shots .detail{order:2; position:static; width:100%; margin-top:14px;}
+  .shots figcaption{order:3; width:auto; margin-top:12px;}
+}
 
 /* fees */
 .fees{margin:0 0 26px; border-top:1px solid var(--hair-2);}
