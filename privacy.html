@@ -161,12 +161,21 @@
   });
   // Arriving with a section address (e.g. privacy.html#portal from the portal): compact before the browser jumps,
   // then correct once more after loading in case the jump was made earlier.
+  // Over a network the browser makes its own jump shortly after loading, so the position is checked a few
+  // times during the first 1.5 s; it stops as soon as the visitor scrolls or presses a key.
   var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (target) {
     compact();
-    addEventListener("load", function () { setTimeout(function () {
-      if (scrollY > 8 && Math.abs(target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0)) > 2) { compact(); target.scrollIntoView({ behavior: "instant", block: "start" }); }
-    }, 0); });
+    var moved = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+      addEventListener(ev, function () { moved = true; }, { passive: true, once: true });
+    });
+    var fix = function () {
+      if (moved) return;
+      var off = target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+      if (Math.abs(off) > 2) { compact(); target.scrollIntoView({ behavior: "instant", block: "start" }); }
+    };
+    addEventListener("load", function () { [0, 200, 500, 900, 1500].forEach(function (ms) { setTimeout(fix, ms); }); });
   }
 })();
 </script>
