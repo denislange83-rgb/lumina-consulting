@@ -6,6 +6,7 @@
   --night:#1C2433;
   --cream:#F1EADD; --cream-2:#CFC6B7; --mute:#9C958A;
   --gold:#E3B866;
+  --orange:#FF7A1A;   /* "ENERGY" in the logo */
   --hair:rgba(241,234,221,.12); --hair-2:rgba(241,234,221,.22);
   --serif:'Newsreader','Iowan Old Style','Times New Roman',serif;
   --body:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -50,6 +51,9 @@ main,.foot,.nav{position:relative; z-index:1;}
 .navlinks a:hover{color:var(--cream);}
 .navlinks a.contact{color:var(--cream); border:1px solid var(--hair-2); padding:8px 18px; border-radius:2px;}
 .navlinks a.contact:hover{border-color:var(--cream);}
+.navlinks a.login{color:var(--orange); font-weight:500; border:1px solid rgba(255,122,26,.6); padding:8px 16px; border-radius:2px;
+  transition:background .2s ease,border-color .2s ease,color .2s ease;}
+.navlinks a.login:hover{color:#FF9A4D; border-color:var(--orange); background:rgba(255,122,26,.1);}
 
 .wrap{max-width:1180px; margin:0 auto; padding:0 var(--gut);}
 
@@ -97,6 +101,7 @@ p:last-child{margin-bottom:0;}
 .spec div:first-child{border-top:0; padding-top:0;}
 .spec dt{color:var(--cream); font-weight:400; font-size:15.5px;}
 .spec dd{margin:6px 0 0; font-size:15px; line-height:1.65;}
+.spec + p{margin-top:8px; padding-top:22px; border-top:1px solid var(--hair);}
 
 /* fees */
 .fees{margin:0 0 26px; border-top:1px solid var(--hair-2);}
@@ -130,6 +135,9 @@ p:last-child{margin-bottom:0;}
 
 @media (max-width:1180px){
   .navlinks{gap:22px;}   /* seven links: tighter spacing so Contact stays on screen down to 901px */
+}
+@media (max-width:1000px){
+  .navlinks{gap:16px;}   /* keeps the two buttons inside the page margin between 901 and 1000px */
 }
 @media (max-width:900px){
   .grid{grid-template-columns:1fr; gap:22px;}
@@ -178,9 +186,9 @@ p:last-child{margin-bottom:0;}
 .nav::after{content:""; position:absolute; left:0; bottom:-1px; width:100%; height:1px; background:var(--gold); opacity:.65;
   transform-origin:left center; transform:scaleX(var(--p,0));}
 .navlinks a{position:relative;}
-.navlinks a:not(.contact)::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:var(--gold);
+.navlinks a:not(.contact):not(.login)::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:var(--gold);
   transform:scaleX(0); transform-origin:left center; transition:transform .4s ease;}
-.navlinks a.on:not(.contact)::after,.navlinks a:not(.contact):hover::after{transform:scaleX(1);}
+.navlinks a.on:not(.contact):not(.login)::after,.navlinks a:not(.contact):not(.login):hover::after{transform:scaleX(1);}
 .navlinks a.on{color:var(--cream);}
 
 /* section titles stay beside the text on wide screens; service titles warm up on hover */
