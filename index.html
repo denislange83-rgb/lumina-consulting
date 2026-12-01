@@ -132,7 +132,6 @@
           <li>Weather-corrected performance ratio and energy-based availability</li>
           <li>Loss attribution by cause</li>
           <li>Sensor and data-quality review</li>
-          <li>Interactive dashboards in the client portal for periodic reporting</li>
         </ul>
       </article>
 
@@ -164,17 +163,10 @@
   <div class="wrap grid">
     <div class="side rv">
       <h2>Client portal</h2>
-      <p>Results of periodic reporting in one secure place, alongside the written reports.</p>
+      <p>For clients of Lumina Energy.</p>
     </div>
     <div class="body">
-      <p class="lead rv">Clients with periodic performance reporting also find their results in the Lumina Energy client portal: an interactive dashboard for each plant, updated with every reporting period.</p>
-      <dl class="spec rv">
-        <div><dt>Plant performance</dt><dd>How each solar plant and battery system performs against expectation, and why it deviates.</dd></div>
-        <div><dt>Findings and follow-up</dt><dd>Open issues with recommended actions, followed up together with your team.</dd></div>
-        <div><dt>Contract view</dt><dd>Performance measured against the contractual guarantees.</dd></div>
-        <div><dt>Report archive</dt><dd>All reports of the engagement in one place.</dd></div>
-      </dl>
-      <p class="rv">A walkthrough of the portal can be part of the free first call. <a href="https://portal.lumina-energy.eu/">Client login</a></p>
+      <p class="lead rv">Dashboards, findings and reports of each engagement in one secure place, alongside the written reports.</p>
     </div>
   </div>
 </section>
@@ -337,7 +329,7 @@
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (es) {
       es.forEach(function (e) { var a = links[e.target.id]; if (a) a.classList.toggle("on", e.isIntersecting); });
-    }, { rootMargin: "-45% 0px -50% 0px" });
+    }, { rootMargin: "-20% 0px -79% 0px" });   // a thin line in the upper fifth: short sections are marked too
     [].forEach.call(document.querySelectorAll(".sec[id]"), function (sec) { spy.observe(sec); });
   }
 })();
