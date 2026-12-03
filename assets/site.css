@@ -162,7 +162,7 @@ p:last-child{margin-bottom:0;}
   .sec[id]{scroll-margin-top:70px;}   /* smaller section padding here: stop just below the compact bar */
   .grid{grid-template-columns:1fr; gap:22px;}
   .side p{max-width:none;}
-  .navlinks a:not(.contact):not(.login){display:none;}
+  .navlinks > a:not(.contact):not(.login){display:none;}
   .navlinks{gap:22px;}
 }
 @media (max-width:560px){
@@ -206,9 +206,9 @@ p:last-child{margin-bottom:0;}
 .nav::after{content:""; position:absolute; left:0; bottom:-1px; width:100%; height:1px; background:var(--gold); opacity:.65;
   transform-origin:left center; transform:scaleX(var(--p,0));}
 .navlinks a{position:relative;}
-.navlinks a:not(.contact):not(.login)::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:var(--gold);
+.navlinks > a:not(.contact):not(.login)::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:var(--gold);
   transform:scaleX(0); transform-origin:left center; transition:transform .4s ease;}
-.navlinks a.on:not(.contact):not(.login)::after,.navlinks a:not(.contact):not(.login):hover::after{transform:scaleX(1);}
+.navlinks > a.on:not(.contact):not(.login)::after,.navlinks > a:not(.contact):not(.login):hover::after{transform:scaleX(1);}
 .navlinks a.on{color:var(--cream);}
 
 /* section titles stay beside the text on wide screens; service titles warm up on hover */
@@ -296,18 +296,55 @@ p:last-child{margin-bottom:0;}
 .legal-sec .body p a{white-space:normal;}
 @media (max-width:560px){ .legal-sec .facts div{grid-template-columns:1fr;} }
 
-/* Language switcher (i18n.py writes it into the navigation and the footer of every page) */
+/* Language switcher (i18n.py writes it into the top bar and the footer of every page).
+   Top bar: a compact menu, globe and current code, the four languages when opened. Footer: the four codes in a row. */
+.langmenu{position:relative;}
+.langmenu summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:7px; padding:8px 2px;
+  font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12px; letter-spacing:.08em; color:var(--cream-2);
+  user-select:none; -webkit-user-select:none; transition:color .2s ease;}
+.langmenu summary::-webkit-details-marker{display:none;}
+.langmenu summary::after{content:""; width:5px; height:5px; margin-left:1px; border-right:1px solid currentColor; border-bottom:1px solid currentColor;
+  transform:translateY(-2px) rotate(45deg); transition:transform .2s ease;}
+.langmenu[open] summary::after{transform:translateY(1px) rotate(-135deg);}
+.langmenu summary:hover,.langmenu[open] summary{color:var(--cream);}
+.langmenu summary:focus-visible{outline:1px solid var(--gold); outline-offset:3px; border-radius:2px;}
+.langmenu .globe{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.05;}
+.langlist{position:absolute; right:-12px; top:calc(100% + 12px); min-width:176px; padding:6px 0; background:var(--night);
+  border:1px solid var(--hair-2); border-radius:2px; box-shadow:0 18px 40px rgba(0,0,0,.4);}
+.navlinks .langlist a{display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:9px 16px; color:var(--cream-2);}
+.navlinks .langlist a:hover{color:var(--cream); background:rgba(241,234,221,.05);}
+.langlist .code{font-family:'JetBrains Mono',ui-monospace,monospace; font-size:11px; letter-spacing:.08em; color:var(--mute);}
+.navlinks .langlist a[aria-current]{color:var(--cream);}
+.langlist a[aria-current] .code{color:var(--orange);}
 .langs{display:inline-flex; align-items:center; gap:2px;}
-.navlinks .langs a,.langs a{font-family:'JetBrains Mono',ui-monospace,monospace; font-size:11.5px; letter-spacing:.08em; font-weight:400;
+.langs a{font-family:'JetBrains Mono',ui-monospace,monospace; font-size:11.5px; letter-spacing:.08em; font-weight:400;
   color:var(--mute); text-decoration:none; padding:4px 5px; border:0; border-radius:2px; background:none;}
-.navlinks .langs a:hover,.langs a:hover{color:var(--cream);}
+.langs a:hover{color:var(--cream);}
 .langs a[aria-current]{color:var(--cream); box-shadow:inset 0 -1px 0 var(--orange);}
 .langs-foot{display:flex; justify-content:flex-end; margin-top:12px;}
 .i18n-note{margin:18px 0 0; max-width:60ch;}
-@media (max-width:1320px){ .navlinks .langs{display:none;} }   /* German and Spanish menus need the room; the footer keeps the switcher */
-/* Danish, German and Spanish menu labels are longer: the compact bar (Contact and Client login only) starts at 1000px */
-@media (max-width:1000px){
-  html:not([lang="en-GB"]) .navlinks a:not(.contact):not(.login){display:none;}
-  html:not([lang="en-GB"]) .navlinks{gap:22px;}
+/* The section links give way to the compact bar (language menu, Client login, Contact) where the row no longer fits.
+   Measured with the fonts loaded: English up to 1050px, Danish up to 1070px, German and Spanish up to 1170px. */
+@media (max-width:1280px) and (min-width:1171px){ html[lang="de"] .navlinks,html[lang="es"] .navlinks{gap:22px;} }
+@media (max-width:1050px){ .navlinks > a:not(.contact):not(.login){display:none;} .navlinks{gap:22px;} }
+@media (max-width:1070px){ html[lang="da"] .navlinks > a:not(.contact):not(.login){display:none;} html[lang="da"] .navlinks{gap:22px;} }
+@media (max-width:1170px){
+  html[lang="de"] .navlinks > a:not(.contact):not(.login),html[lang="es"] .navlinks > a:not(.contact):not(.login){display:none;}
+  html[lang="de"] .navlinks,html[lang="es"] .navlinks{gap:22px;}
 }
+/* Client login leaves the bar before the row gets too long (it was hidden from 560px; the language menu needs the room) */
+@media (max-width:640px){ .navlinks a.login{display:none;} }
+@media (max-width:660px){ html[lang="de"] .navlinks a.login{display:none;} }
+@media (max-width:690px){ html[lang="es"] .navlinks a.login{display:none;} }
+/* Phones: logo, language menu and Contact share the bar */
+@media (max-width:560px){ html[lang] .navlinks{gap:16px;} .nav{gap:14px;} }
+@media (max-width:430px){
+  .brand svg{height:42px;} .nav.stuck .brand svg{height:36px;}
+  html[lang] .navlinks{gap:12px;}
+  .navlinks a.contact{padding:8px 12px;}
+  .langmenu summary::after{display:none;}
+  .langlist{right:-8px;}
+}
+@media (max-width:380px){ .brand svg{height:36px;} .nav.stuck .brand svg{height:32px;} }
+@media (max-width:350px){ .langmenu summary span{display:none;} .nav{gap:10px;} }
 @media (max-width:900px){ .langs-foot{justify-content:flex-start;} }
