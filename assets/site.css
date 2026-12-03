@@ -295,3 +295,19 @@ p:last-child{margin-bottom:0;}
 .foot .legal a + a{margin-left:22px;}
 .legal-sec .body p a{white-space:normal;}
 @media (max-width:560px){ .legal-sec .facts div{grid-template-columns:1fr;} }
+
+/* Language switcher (i18n.py writes it into the navigation and the footer of every page) */
+.langs{display:inline-flex; align-items:center; gap:2px;}
+.navlinks .langs a,.langs a{font-family:'JetBrains Mono',ui-monospace,monospace; font-size:11.5px; letter-spacing:.08em; font-weight:400;
+  color:var(--mute); text-decoration:none; padding:4px 5px; border:0; border-radius:2px; background:none;}
+.navlinks .langs a:hover,.langs a:hover{color:var(--cream);}
+.langs a[aria-current]{color:var(--cream); box-shadow:inset 0 -1px 0 var(--orange);}
+.langs-foot{display:flex; justify-content:flex-end; margin-top:12px;}
+.i18n-note{margin:18px 0 0; max-width:60ch;}
+@media (max-width:1320px){ .navlinks .langs{display:none;} }   /* German and Spanish menus need the room; the footer keeps the switcher */
+/* Danish, German and Spanish menu labels are longer: the compact bar (Contact and Client login only) starts at 1000px */
+@media (max-width:1000px){
+  html:not([lang="en-GB"]) .navlinks a:not(.contact):not(.login){display:none;}
+  html:not([lang="en-GB"]) .navlinks{gap:22px;}
+}
+@media (max-width:900px){ .langs-foot{justify-content:flex-start;} }

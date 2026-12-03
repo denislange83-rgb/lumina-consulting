@@ -1,7 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://lumina-energy.eu/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumina-energy.eu/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://lumina-energy.eu/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lumina-energy.eu/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumina-energy.eu/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumina-energy.eu/"/>
+  </url>
+  <url>
+    <loc>https://lumina-energy.eu/da/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumina-energy.eu/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://lumina-energy.eu/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lumina-energy.eu/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumina-energy.eu/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumina-energy.eu/"/>
+  </url>
+  <url>
+    <loc>https://lumina-energy.eu/de/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumina-energy.eu/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://lumina-energy.eu/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lumina-energy.eu/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumina-energy.eu/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumina-energy.eu/"/>
+  </url>
+  <url>
+    <loc>https://lumina-energy.eu/es/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumina-energy.eu/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://lumina-energy.eu/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lumina-energy.eu/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumina-energy.eu/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumina-energy.eu/"/>
   </url>
 </urlset>
