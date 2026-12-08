@@ -176,12 +176,41 @@
       <p class="lead rv">Dashboards, hallazgos e informes de cada encargo en un único lugar seguro, junto a los informes escritos.</p>
     </div>
   </div>
-  <div class="wrap">
-    <figure class="shots">
-      <img class="detail rv" src="../assets/portal/portal-findings-600.webp" srcset="../assets/portal/portal-findings-600.webp 600w, ../assets/portal/portal-findings-1200.webp 1200w" sizes="(max-width:900px) 100vw, 490px" width="600" height="370" loading="lazy" decoding="async" alt="Hallazgos en el portal de clientes, ordenados por pérdida anual, con acciones recomendadas y estado">
-      <img class="main rv" src="../assets/portal/portal-overview-1052.webp" srcset="../assets/portal/portal-overview-1052.webp 1052w, ../assets/portal/portal-overview-2104.webp 2104w" sizes="(max-width:900px) 100vw, 905px" width="1052" height="394" loading="lazy" decoding="async" alt="Vista general de la planta en el portal de clientes: energía, irradiación, performance ratio y temperatura de módulo frente al objetivo, con el resultado corregido por meteorología">
-      <figcaption>Ilustración con datos sintéticos.</figcaption>
-    </figure>
+  <div class="wrap plates">
+    <article class="plate rv">
+      <div class="fig"><div class="shot"><img src="../assets/portal/portal-rating-1200.webp" srcset="../assets/portal/portal-rating-1200.webp 1200w, ../assets/portal/portal-rating-2376.webp 2376w" sizes="(max-width:900px) 100vw, 700px" width="1200" height="524" loading="lazy" decoding="async" alt="Calificación de la planta con el veredicto del periodo"></div></div>
+      <div class="txt">
+        <p class="kicker"><span class="n">01</span>Calificación de la planta</p>
+        <h3>¿Cómo va la planta, en una sola letra?</h3>
+        <p class="gen">Una calificación por planta, con el veredicto del periodo y las cifras que lo respaldan.</p>
+      </div>
+    </article>
+    <article class="plate rev rv">
+      <div class="fig"><div class="frag"><img src="../assets/portal/portal-strings-1200.webp" srcset="../assets/portal/portal-strings-1200.webp 1200w, ../assets/portal/portal-strings-2304.webp 2304w" sizes="(max-width:900px) 100vw, 700px" width="1200" height="562" loading="lazy" decoding="async" alt="Fragmento de un mapa de strings"></div></div>
+      <div class="txt">
+        <p class="kicker"><span class="n">02</span>Mapa de strings</p>
+        <h3>¿Qué strings se quedan atrás y dónde están?</h3>
+        <p class="gen">Cada string en el plano del emplazamiento, para que los strings débiles se vean donde están.</p>
+        <p class="plates-small">Aquí solo se muestra un fragmento de la planta.</p>
+      </div>
+    </article>
+    <article class="plate rv">
+      <div class="fig"><div class="shot"><img src="../assets/portal/portal-inverters-1200.webp" srcset="../assets/portal/portal-inverters-1200.webp 1200w, ../assets/portal/portal-inverters-2376.webp 2376w" sizes="(max-width:900px) 100vw, 700px" width="1200" height="584" loading="lazy" decoding="async" alt="Eficiencia de los inversores a lo largo del tiempo"></div></div>
+      <div class="txt">
+        <p class="kicker"><span class="n">03</span>Eficiencia de los inversores</p>
+        <h3>¿Pierde eficiencia algún inversor?</h3>
+        <p class="gen">Cómo convierte energía cada inversor a lo largo del tiempo y cuáles cambian.</p>
+      </div>
+    </article>
+    <article class="plate rev rv">
+      <div class="fig"><div class="shot"><img src="../assets/portal/portal-losses-1200.webp" srcset="../assets/portal/portal-losses-1200.webp 1200w, ../assets/portal/portal-losses-2376.webp 2376w" sizes="(max-width:900px) 100vw, 700px" width="1200" height="510" loading="lazy" decoding="async" alt="Cascada de pérdidas del plan a la energía medida"></div></div>
+      <div class="txt">
+        <p class="kicker"><span class="n">04</span>Adónde fue la energía</p>
+        <h3>¿Adónde fue la energía?</h3>
+        <p class="gen">El camino del plan a la energía medida, paso a paso.</p>
+      </div>
+    </article>
+    <p class="plates-note">Imágenes de plantas de referencia anonimizadas.</p>
   </div>
 </section>
 
@@ -361,6 +390,7 @@
     }, { rootMargin: "-20% 0px -79% 0px" });   // a thin line in the upper fifth: short sections are marked too
     [].forEach.call(document.querySelectorAll(".sec[id]"), function (sec) { spy.observe(sec); });
   }
+
 })();
 </script>
 </body>

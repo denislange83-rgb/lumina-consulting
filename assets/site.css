@@ -103,19 +103,31 @@ p:last-child{margin-bottom:0;}
 .spec dt{color:var(--cream); font-weight:400; font-size:15.5px;}
 .spec dd{margin:6px 0 0; font-size:15px; line-height:1.65;}
 .spec + p{margin-top:8px; padding-top:22px; border-top:1px solid var(--hair);}
-/* client portal: two screenshots, the findings list resting on the lower right of the overview (over its map panel).
-   Overlap 80 px: padding = findings height (46.5 % x 1292/2096 = 28.7 % of the width) - 80 px - caption block (36 px). */
-.shots{position:relative; margin:clamp(40px,5vw,64px) 0 0; padding-bottom:calc(28.7% - 116px);}
-.shots img{display:block; width:100%; height:auto; border-radius:6px; border:1px solid var(--hair-2); background:#1C2433;
-  box-shadow:0 28px 70px -30px rgba(0,0,0,.8),0 10px 26px -14px rgba(0,0,0,.55);}
-.shots .main{width:86%;}
-.shots .detail{position:absolute; right:0; bottom:0; width:46.5%; transition-delay:.18s;}
-.shots figcaption{width:40%; margin:16px 0 0; font-size:13px; line-height:1.55; color:var(--mute);}
+/* client portal: four plates (2026-12-09). Each plate: one snapshot from the portal and beside it the question it
+   answers with one general line; plates alternate sides. The string map is only shown as a fragment on the page's own
+   colour, fading into the page (no frame), so the plant layout stays hidden. */
+.plates{margin-top:clamp(40px,5vw,72px);}
+.plate{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(28px,4vw,60px); align-items:center;
+  padding:clamp(36px,5vw,64px) 0; border-top:1px solid var(--hair);}
+.plate:first-child{border-top:0; padding-top:0;}
+.plate.rev{grid-template-columns:minmax(0,1fr) minmax(0,2fr);}
+.plate.rev .fig{order:2;}
+.fig{position:relative;}
+.fig img{display:block; width:100%; height:auto;}
+.shot{position:relative; border-radius:12px; overflow:hidden; background:var(--night);
+  box-shadow:0 0 0 1px rgba(241,234,221,.13),0 46px 90px -46px rgba(0,0,0,.9),0 18px 40px -22px rgba(0,0,0,.65);}
+.shot::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 28%);}
+.frag img{-webkit-mask-image:radial-gradient(90% 85% at 50% 48%,#000 50%,transparent 88%); mask-image:radial-gradient(90% 85% at 50% 48%,#000 50%,transparent 88%);}
+.kicker{margin:0; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold);}
+.kicker .n{margin-right:10px;}
+.txt h3{font-size:clamp(24px,2.3vw,32px); line-height:1.18; margin:12px 0 16px;}
+.txt .gen{margin:0; max-width:34ch; font-size:16px; line-height:1.7; color:var(--cream-2);}
+.plates-small{margin:14px 0 0; font-size:13px; color:var(--mute);}
+.plates-note{margin:8px 0 0; font-size:13px; line-height:1.55; color:var(--mute);}
 @media (max-width:900px){
-  .shots{display:flex; flex-direction:column; padding-bottom:0;}
-  .shots .main{order:1; width:100%;}
-  .shots .detail{order:2; position:static; width:100%; margin-top:14px;}
-  .shots figcaption{order:3; width:auto; margin-top:12px;}
+  .plate,.plate.rev{grid-template-columns:1fr; gap:26px;}
+  .plate.rev .fig{order:0;}
 }
 
 /* fees */
