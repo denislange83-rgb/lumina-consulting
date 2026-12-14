@@ -19,7 +19,7 @@
 <link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-03d">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-14a">
 <!--i18n:head-->
 <link rel="alternate" hreflang="en" href="https://lumina-energy.eu/">
 <link rel="alternate" hreflang="da" href="https://lumina-energy.eu/da/">
@@ -93,7 +93,7 @@
   <div class="hero-media" aria-hidden="true"><video id="heroVideo" muted loop playsinline preload="none" disablepictureinpicture></video></div>
   <div class="wrap">
     <h1 class="rise" style="--d:0">Uafhængig teknisk rådgivning om solcelleanlæg og batterilagring</h1>
-    <p class="sub rise" style="--d:1">Lumina Energy rådgiver investorer, anlægsejere og uafhængige elproducenter ved køb, kontrakter og drift af store solcelle- og batterianlæg. Rådgivningen bygger på praktisk erfaring med anlæg i drift, deres data og deres kontrakter.</p>
+    <p class="sub rise" style="--d:1">Lumina Energy rådgiver investorer, anlægsejere og uafhængige elproducenter ved køb, kontrakter og drift af store solcelle- og batterianlæg. Analysen bygger oven på den overvågning, et anlæg allerede har: Den henter driftsdataene og undersøger anlæggets ydelse over hele driftstiden for at finde de tab, den aldring og de kontraktmæssige mangler, som et overvågningssystem ikke viser.</p>
     <div class="actions rise" style="--d:2">
       <a class="btn" href="#contact">Bed om et tilbud</a>
       <a class="quiet" href="#services">Se ydelser</a>
@@ -114,9 +114,10 @@
     <div class="body">
       <article class="svc rv">
         <h3>Teknisk due diligence</h3>
-        <p>Teknisk due diligence på køber- og sælgersiden af solcelle- og batterianlæg i drift og af porteføljer.</p>
+        <p>Teknisk due diligence på køber- og sælgersiden af solcelle- og batterianlæg i drift og af porteføljer. Anlæggets fulde driftshistorik analyseres med samme metode som i den løbende rapportering, så køberen inden underskrift ved, hvad anlægget reelt har leveret og hvorfor, og ikke bliver overrasket efter overtagelsen.</p>
         <ul class="scope">
-          <li>Vurdering af ydelse, tilgængelighed og degradering ud fra driftsdata</li>
+          <li>Historisk ydelse sammenholdt med produktionsberegningen og det faktiske vejr, tilgængelighed og tilbagevendende fejl</li>
+          <li>Aldring af moduler og batterier, målt ud fra driftsdata</li>
           <li>Gennemgang af O&amp;M- og udstyrskontrakter og garantier</li>
           <li>Gennemgang af O&amp;M-opsætning, reservedele og driftsomkostninger</li>
           <li>Red flag-rapport eller fuld rapport, støtte til datarum og spørgsmål og svar</li>
@@ -134,17 +135,20 @@
       </article>
       <article class="svc rv">
         <h3>Vurdering af anlæggets ydelse</h3>
-        <p>Uafhængig vurdering af anlæggets ydelse for ejere og deres finansieringspartnere, som enkeltstående gennemgang eller løbende rapportering.</p>
+        <p>Uafhængig analyse af anlæggets ydelse oven på den eksisterende overvågning, som enkeltstående vurdering eller som løbende rapportering i kundeportalen.</p>
         <ul class="scope">
-          <li>Vejrkorrigeret performance ratio og energibaseret tilgængelighed</li>
-          <li>Fordeling af tab efter årsag</li>
-          <li>Gennemgang af sensorer og datakvalitet</li>
+          <li>Forventet over for leveret energi ved det faktiske vejr, med en vurdering pr. anlæg</li>
+          <li>Hvert tab lokaliseret fra hele anlægget ned til den enkelte streng, værdisat i € og tildelt den ansvarlige part</li>
+          <li>Langsigtede tendenser: modulaldring, invertervirkningsgrad, tilbagevendende fejl, sensorernes pålidelighed</li>
+          <li>Tilgængelighed og O&amp;M-kontraktens garantier</li>
+          <li>Batterilagre: målt kapacitet, virkningsgrad, tilgængelighed og sikkerhedssensorer</li>
         </ul>
       </article>
 
       <h3 class="minor rv">Specialydelser</h3>
       <dl class="spec rv">
         <div><dt>Garanti- og kravsager</dt><dd>Garantikrav på moduler, invertere og batterier samt krav over for O&amp;M-entreprenøren, udarbejdet ud fra driftsdata, herunder specifikation af tredjepartstests som flashtests og I-V-kurvemålinger.</dd></div>
+        <div><dt>Statusopgørelse ved overtagelse</dt><dd>Anlæggets tilstand den dag, hvor ejer eller O&amp;M-leverandør skifter, så eksisterende mangler forbliver hos den ansvarlige part.</dd></div>
         <div><dt>Gennemgang af batterilagre</dt><dd>Tilgængelighed, brugbar kapacitet og udvikling i state of health, round-trip-virkningsgrad, analyse af udfald og drift inden for garantiens grænser.</dd></div>
         <div><dt>Midlertidig teknisk asset management</dt><dd>Deltidsdækning ved vakancer, transaktioner eller omstruktureringer, med porteføljeovervågning, styring af O&amp;M-entreprenører, kontraktstyring og rapportering til ejeren.</dd></div>
         <div><dt>Overgang fra byggeri til drift</dt><dd>Støtte på ejersiden ved overtagelsen fra EPC-entreprenøren, herunder hold points, mangellister, som udført-dokumentation, garantiernes startdatoer og overtagelsesprøvninger.</dd></div>
@@ -166,6 +170,35 @@
   </div>
 </section>
 
+<section class="sec" id="analysis">
+  <div class="wrap grid">
+    <div class="side rv">
+      <h2>Hvad analysen tilføjer</h2>
+      <p>Oven på den overvågning, et anlæg allerede har.</p>
+    </div>
+    <div class="body">
+      <p class="lead rv">Et overvågningssystem viser, hvad et anlæg gør lige nu, og slår alarm, når noget stopper. Det meste af den energi, et anlæg mister, udløser aldrig en alarm. Analysen leder efter den i måneders og års driftsdata.</p>
+      <table class="cmp rv">
+        <thead><tr><th>Et overvågningssystem viser</th><th>Analysen tilføjer</th></tr></thead>
+        <tbody>
+          <tr><td>Aktuelle værdier og alarmer</td><td>Anlæggets ydelse over hele driftshistorikken</td></tr>
+          <tr><td>Hvad hver enhed har målt</td><td>Hvad anlægget burde have produceret ved det faktiske vejr, og forskellen</td></tr>
+          <tr><td>Fejl, der stopper en enhed</td><td>Tab, der aldrig udløser en alarm: svage strenge, moduler under deres datablad, tilbagevendende udfald, skygge, tilsmudsning, sensorer, der driver</td></tr>
+          <tr><td>Energi i kWh</td><td>Hvert tab i kWh og €, med den part, der er ansvarlig for at genvinde det</td></tr>
+          <tr><td>En producents syn på sit eget udstyr</td><td>Én metode for alle anlæg, uanset udstyr, så anlæggene kan sammenlignes</td></tr>
+          <tr><td>Et batteris ladetilstand og alarmer</td><td>Dets målte brugbare kapacitet, virkningsgrad, tilgængelighed og sikkerhedssensorer over tid</td></tr>
+        </tbody>
+      </table>
+      <dl class="spec rv">
+        <div><dt>Ejere og investorer</dt><dd>Et uafhængigt billede af, om anlægget og O&amp;M-leverandøren leverer det, der er betalt for, og hvad forskellen koster.</dd></div>
+        <div><dt>Asset managers</dt><dd>Tab rangeret efter værdi, så arbejdet går derhen, hvor det betaler sig, med tal, der holder i drøftelser med leverandører.</dd></div>
+        <div><dt>O&amp;M-leverandører</dt><dd>Dokumentation, når et tab ikke skyldtes dem, for eksempel når nettet eller markedet holdt produktionen tilbage, og tidlig advarsel om fejl, der bliver ved med at komme igen.</dd></div>
+        <div><dt>Købere</dt><dd>Anlæggets reelle driftshistorik før underskrift.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="portal">
   <div class="wrap grid">
     <div class="side rv">
@@ -174,6 +207,7 @@
     </div>
     <div class="body">
       <p class="lead rv">Dashboards, fund og rapporter fra hver opgave samlet ét sikkert sted, ved siden af de skriftlige rapporter.</p>
+      <p class="rv">Portalen er stedet, hvor analysen leveres. Den er ikke et overvågningssystem og kræver ingen egen hardware: Den læser data fra den eksisterende overvågning via læseadgang eller faste eksporter.</p>
       <p class="rv">Analysen følger hele energikæden, fra modulstrengen til leveringspunktet. Hvert tab, den finder, bliver lokaliseret, værdisat og placeret hos den part, der er ansvarlig for at genvinde det, på grundlag af anlæggets egne driftsdata.</p>
       <p class="rv">Omkring kæden ligger de spørgsmål, en ejer skal have sikre svar på: om målingerne er til at stole på, hvordan anlægget ældes, og om den garanterede ydelse og tilgængelighed bliver leveret. Dashboardene besvarer dem ud fra de samme driftsdata, som kontrolleres, før de bruges.</p>
     </div>

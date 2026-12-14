@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=2026-12-03d">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-14a">
 <!--i18n:head-->
 <link rel="alternate" hreflang="en" href="https://lumina-energy.eu/">
 <link rel="alternate" hreflang="da" href="https://lumina-energy.eu/da/">
@@ -93,7 +93,7 @@
   <div class="hero-media" aria-hidden="true"><video id="heroVideo" muted loop playsinline preload="none" disablepictureinpicture></video></div>
   <div class="wrap">
     <h1 class="rise" style="--d:0">Independent technical advisory for solar PV and battery storage</h1>
-    <p class="sub rise" style="--d:1">Lumina Energy supports investors, asset owners and independent power producers in acquiring, contracting and operating utility-scale solar and battery assets. The advice is grounded in practical experience with operating plants, their data and their contracts.</p>
+    <p class="sub rise" style="--d:1">Lumina Energy supports investors, asset owners and independent power producers in acquiring, contracting and operating utility-scale solar and battery assets. Its analysis works on top of the monitoring a plant already has: it takes the operating data and examines the plant's performance over its whole operating life, to find the losses, the ageing and the contract shortfalls that a monitoring system does not show.</p>
     <div class="actions rise" style="--d:2">
       <a class="btn" href="#contact">Request a proposal</a>
       <a class="quiet" href="#services">View services</a>
@@ -114,9 +114,10 @@
     <div class="body">
       <article class="svc rv">
         <h3>Technical due diligence</h3>
-        <p>Buy-side and sell-side technical due diligence of operating solar PV and battery storage plants and portfolios.</p>
+        <p>Buy-side and sell-side technical due diligence of operating solar PV and battery storage plants and portfolios. The plant's full operating history is analysed with the same method as in performance reporting, so the buyer knows before signing what the plant has really delivered and why, and is not surprised after closing.</p>
         <ul class="scope">
-          <li>Performance, availability and degradation assessment from operating data</li>
+          <li>Historical performance against the yield study and the actual weather, availability and recurring faults</li>
+          <li>Ageing of modules and batteries, measured from operating data</li>
           <li>Review of O&amp;M and equipment contracts and warranties</li>
           <li>O&amp;M set-up, spare parts and operating cost review</li>
           <li>Red-flag or full report, data-room and Q&amp;A support</li>
@@ -134,17 +135,20 @@
       </article>
       <article class="svc rv">
         <h3>Performance assessment</h3>
-        <p>Independent assessment of plant performance for owners and their financiers, as a one-off review or as periodic reporting.</p>
+        <p>Independent analysis of plant performance on top of the existing monitoring, as a one-off assessment or as periodic reporting in the client portal.</p>
         <ul class="scope">
-          <li>Weather-corrected performance ratio and energy-based availability</li>
-          <li>Loss attribution by cause</li>
-          <li>Sensor and data-quality review</li>
+          <li>Expected against delivered energy in the actual weather, with a rating per plant</li>
+          <li>Every loss located from the whole plant down to the single string, valued in € and assigned to the party responsible</li>
+          <li>Long-term trends: module ageing, inverter efficiency, recurring faults, sensor reliability</li>
+          <li>Availability and the guarantees of the O&amp;M contract</li>
+          <li>Battery storage: measured capacity, efficiency, availability and safety sensors</li>
         </ul>
       </article>
 
       <h3 class="minor rv">Specialist services</h3>
       <dl class="spec rv">
         <div><dt>Warranty and claims support</dt><dd>Module, inverter and battery warranty claims and O&amp;M claims, prepared from operating data, including the specification of third-party tests such as flash tests and I-V curve measurements.</dd></div>
+        <div><dt>Takeover baseline</dt><dd>The plant's condition on the day it changes owner or O&amp;M contractor, so existing defects stay with the party responsible.</dd></div>
         <div><dt>Battery storage review</dt><dd>Availability, usable capacity and state-of-health trend, round-trip efficiency, outage analysis and operation within the warranty limits.</dd></div>
         <div><dt>Interim technical asset management</dt><dd>Part-time cover during vacancies, transactions or restructuring, covering portfolio monitoring, O&amp;M contractor management, contract management and owner reporting.</dd></div>
         <div><dt>Handover from construction to operation</dt><dd>Owner-side support at takeover from the EPC contractor, including hold points, punch lists, as-built documentation, warranty start dates and acceptance testing.</dd></div>
@@ -166,6 +170,35 @@
   </div>
 </section>
 
+<section class="sec" id="analysis">
+  <div class="wrap grid">
+    <div class="side rv">
+      <h2>What the analysis adds</h2>
+      <p>On top of the monitoring a plant already has.</p>
+    </div>
+    <div class="body">
+      <p class="lead rv">A monitoring system shows what a plant is doing now and raises an alarm when something stops. Most of the energy a plant loses never triggers an alarm. The analysis looks for it in months and years of operating data.</p>
+      <table class="cmp rv">
+        <thead><tr><th>A monitoring system shows</th><th>The analysis adds</th></tr></thead>
+        <tbody>
+          <tr><td>Live values and alarms</td><td>The plant's performance over its whole operating history</td></tr>
+          <tr><td>What each device measured</td><td>What the plant should have produced in the actual weather, and the gap</td></tr>
+          <tr><td>Faults that stop a device</td><td>Losses that never raise an alarm: weak strings, modules below their datasheet, recurring trips, shading, soiling, sensors that drift</td></tr>
+          <tr><td>Energy in kWh</td><td>Each loss in kWh and €, with the party responsible for recovering it</td></tr>
+          <tr><td>One manufacturer's view of its own equipment</td><td>One method for every plant, whatever its equipment, so plants can be compared</td></tr>
+          <tr><td>A battery's state of charge and alarms</td><td>Its measured usable capacity, efficiency, availability and safety sensors over time</td></tr>
+        </tbody>
+      </table>
+      <dl class="spec rv">
+        <div><dt>Owners and investors</dt><dd>An independent view of whether the plant and the O&amp;M contractor deliver what was paid for, and what the gap costs.</dd></div>
+        <div><dt>Asset managers</dt><dd>Losses ranked by value, so work goes where it pays, with figures that hold up in discussions with contractors.</dd></div>
+        <div><dt>O&amp;M contractors</dt><dd>Evidence when a loss was not theirs, such as output held back by the grid or the market, and early warning of faults that keep coming back.</dd></div>
+        <div><dt>Buyers</dt><dd>The plant's real track record before signing.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="portal">
   <div class="wrap grid">
     <div class="side rv">
@@ -174,6 +207,7 @@
     </div>
     <div class="body">
       <p class="lead rv">Dashboards, findings and reports of each engagement in one secure place, alongside the written reports.</p>
+      <p class="rv">The portal is where the analysis is delivered. It is not a monitoring system and needs no hardware of its own: it reads the data of the monitoring already in place, by read-only access or regular exports.</p>
       <p class="rv">The analysis follows the full energy chain, from the module string to the point of delivery. Every loss it finds is located, valued and assigned to the party responsible for recovering it, on the evidence of the plant's own operating data.</p>
       <p class="rv">Around that chain sit the questions an owner needs answered with certainty: whether the measurements can be relied on, how the plant is ageing, and whether the guaranteed performance and availability are being delivered. The dashboards answer them from the same operating data, checked before it is used.</p>
     </div>

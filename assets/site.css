@@ -97,6 +97,14 @@ p:last-child{margin-bottom:0;}
 .scope li{padding:10px 0; border-top:1px solid var(--hair); font-size:15px; line-height:1.55; color:var(--cream);}
 .scope li:first-child{border-top:0; padding-top:0;}
 .minor{font-size:clamp(20px,1.6vw,22px); margin:8px 0 18px;}
+/* comparison: monitoring against the analysis (2026-12-14) */
+.cmp{width:100%; border-collapse:collapse; margin:0 0 34px; font-size:15px; line-height:1.55;}
+.cmp th{text-align:left; font-weight:400; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); padding:0 0 12px; vertical-align:bottom;}
+.cmp td{padding:12px 0; border-top:1px solid var(--hair); vertical-align:top;}
+.cmp td:first-child{width:38%; padding-right:24px; color:var(--cream-2);}
+.cmp td:last-child{color:var(--cream);}
+@media (max-width:560px){ .cmp td:first-child{width:42%; padding-right:14px;} .cmp{font-size:14px;} }
+@media print{ .cmp td:last-child{color:#1F1B17;} }
 .spec{margin:0;}
 .spec div{padding:18px 0; border-top:1px solid var(--hair);}
 .spec div:first-child{border-top:0; padding-top:0;}
