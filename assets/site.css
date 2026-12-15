@@ -97,14 +97,22 @@ p:last-child{margin-bottom:0;}
 .scope li{padding:10px 0; border-top:1px solid var(--hair); font-size:15px; line-height:1.55; color:var(--cream);}
 .scope li:first-child{border-top:0; padding-top:0;}
 .minor{font-size:clamp(20px,1.6vw,22px); margin:8px 0 18px;}
-/* comparison: monitoring against the analysis (2026-12-14) */
-.cmp{width:100%; border-collapse:collapse; margin:0 0 34px; font-size:15px; line-height:1.55;}
-.cmp th{text-align:left; font-weight:400; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); padding:0 0 12px; vertical-align:bottom;}
-.cmp td{padding:12px 0; border-top:1px solid var(--hair); vertical-align:top;}
-.cmp td:first-child{width:38%; padding-right:24px; color:var(--cream-2);}
-.cmp td:last-child{color:var(--cream);}
-@media (max-width:560px){ .cmp td:first-child{width:42%; padding-right:14px;} .cmp{font-size:14px;} }
-@media print{ .cmp td:last-child{color:#1F1B17;} }
+/* monitoring against Lumina Energy, check marks (2026-12-15) */.mk{display:inline-block; width:1.6em; text-align:center; font-size:17px; line-height:1;}
+.mk.y{color:var(--gold);}
+.mk.n{color:rgba(241,234,221,.28); font-size:14px;}
+td.c:nth-child(2) .mk.y{color:var(--cream-2);}
+.cmp-note{font-size:13px; line-height:1.6; color:var(--mute); margin-top:18px;}
+
+.mx tr.grp th{font-family:var(--serif); font-weight:350; font-size:19px; text-transform:none; letter-spacing:0; color:var(--cream); text-align:left; padding:28px 0 10px;}
+.mx{width:100%; border-collapse:collapse; font-size:15px; line-height:1.5;}
+.mx th{font-weight:400; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); padding:0 0 12px; text-align:left; vertical-align:bottom;}
+.mx th.c{text-align:center; width:128px;}
+.mx th.lum{color:var(--gold);}
+.mx td{padding:11px 0; border-top:1px solid var(--hair); color:var(--cream); vertical-align:middle;}
+.mx td.c{text-align:center;}
+.mx tr td.c:last-child{background:rgba(227,184,102,.06);}
+@media (max-width:560px){ .mx th.c{width:74px; font-size:10.5px;} .mx{font-size:14px;} }
+@media print{ .mk.y{color:#8a6a1c;} .mx td{color:#1F1B17;} }
 .spec{margin:0;}
 .spec div{padding:18px 0; border-top:1px solid var(--hair);}
 .spec div:first-child{border-top:0; padding-top:0;}

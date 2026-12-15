@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=2026-12-14a">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-15a">
 <!--i18n:head-->
 <link rel="alternate" hreflang="en" href="https://lumina-energy.eu/">
 <link rel="alternate" hreflang="da" href="https://lumina-energy.eu/da/">
@@ -116,7 +116,7 @@
         <h3>Technical due diligence</h3>
         <p>Buy-side and sell-side technical due diligence of operating solar PV and battery storage plants and portfolios. The plant's full operating history is analysed with the same method as in performance reporting, so the buyer knows before signing what the plant has really delivered and why, and is not surprised after closing.</p>
         <ul class="scope">
-          <li>Historical performance against the yield study and the actual weather, availability and recurring faults</li>
+          <li>Historical performance against the yield study and the actual weather, with every outage and recurring fault</li>
           <li>Ageing of modules and batteries, measured from operating data</li>
           <li>Review of O&amp;M and equipment contracts and warranties</li>
           <li>O&amp;M set-up, spare parts and operating cost review</li>
@@ -127,10 +127,10 @@
         <h3>O&amp;M contract advisory</h3>
         <p>Drafting, review and negotiation of O&amp;M and service agreements, and contract management during operation.</p>
         <ul class="scope">
-          <li>Availability and response-time guarantees, liquidated damages and bonus schemes</li>
-          <li>Availability calculation methodology and exclusions</li>
+          <li>Availability and response-time guarantees, with the calculation method and exclusions</li>
+          <li>Liquidated damages and bonus schemes</li>
           <li>Tender documents and bid evaluation</li>
-          <li>Availability settlement and contractor performance review</li>
+          <li>Monthly checks of the contractor's figures and the yearly settlement</li>
         </ul>
       </article>
       <article class="svc rv">
@@ -140,8 +140,8 @@
           <li>Expected against delivered energy in the actual weather, with a rating per plant</li>
           <li>Every loss located from the whole plant down to the single string, valued in € and assigned to the party responsible</li>
           <li>Long-term trends: module ageing, inverter efficiency, recurring faults, sensor reliability</li>
-          <li>Availability and the guarantees of the O&amp;M contract</li>
-          <li>Battery storage: measured capacity, efficiency, availability and safety sensors</li>
+          <li>The O&amp;M contract's guarantees, checked on the contract's own terms</li>
+          <li>Battery storage: measured capacity, efficiency and safety sensors</li>
         </ul>
       </article>
 
@@ -149,7 +149,7 @@
       <dl class="spec rv">
         <div><dt>Warranty and claims support</dt><dd>Module, inverter and battery warranty claims and O&amp;M claims, prepared from operating data, including the specification of third-party tests such as flash tests and I-V curve measurements.</dd></div>
         <div><dt>Takeover baseline</dt><dd>The plant's condition on the day it changes owner or O&amp;M contractor, so existing defects stay with the party responsible.</dd></div>
-        <div><dt>Battery storage review</dt><dd>Availability, usable capacity and state-of-health trend, round-trip efficiency, outage analysis and operation within the warranty limits.</dd></div>
+        <div><dt>Battery storage review</dt><dd>Usable capacity and its fade, round-trip efficiency, availability of racks and converters, and operation within the warranty limits.</dd></div>
         <div><dt>Interim technical asset management</dt><dd>Part-time cover during vacancies, transactions or restructuring, covering portfolio monitoring, O&amp;M contractor management, contract management and owner reporting.</dd></div>
         <div><dt>Handover from construction to operation</dt><dd>Owner-side support at takeover from the EPC contractor, including hold points, punch lists, as-built documentation, warranty start dates and acceptance testing.</dd></div>
         <div><dt>Monitoring and data requirements</dt><dd>SCADA and monitoring specifications, sensor set-up and checks, KPI definitions and data ownership clauses in contracts.</dd></div>
@@ -177,24 +177,30 @@
       <p>On top of the monitoring a plant already has.</p>
     </div>
     <div class="body">
-      <p class="lead rv">A monitoring system shows what a plant is doing now and raises an alarm when something stops. Most of the energy a plant loses never triggers an alarm. The analysis looks for it in months and years of operating data.</p>
-      <table class="cmp rv">
-        <thead><tr><th>A monitoring system shows</th><th>The analysis adds</th></tr></thead>
+      <p class="lead rv">A monitoring system shows what a plant is doing now. Lumina Energy works on top of it and shows what the plant has lost, why, and what it is worth.</p>
+      <table class="mx rv">
+        <thead><tr><th></th><th class="c">Standard monitoring</th><th class="c lum">Lumina Energy</th></tr></thead>
         <tbody>
-          <tr><td>Live values and alarms</td><td>The plant's performance over its whole operating history</td></tr>
-          <tr><td>What each device measured</td><td>What the plant should have produced in the actual weather, and the gap</td></tr>
-          <tr><td>Faults that stop a device</td><td>Losses that never raise an alarm: weak strings, modules below their datasheet, recurring trips, shading, soiling, sensors that drift</td></tr>
-          <tr><td>Energy in kWh</td><td>Each loss in kWh and €, with the party responsible for recovering it</td></tr>
-          <tr><td>One manufacturer's view of its own equipment</td><td>One method for every plant, whatever its equipment, so plants can be compared</td></tr>
-          <tr><td>A battery's state of charge and alarms</td><td>Its measured usable capacity, efficiency, availability and safety sensors over time</td></tr>
+          <tr><td>Live values and alarms</td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td></tr>
+          <tr><td>Production and performance ratio by day and month</td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>What the plant should have produced in the actual weather</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Every loss located, down to the single string</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Each loss valued in € and assigned to the party who acts</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Losses that never raise an alarm: weak strings, bypass diodes, shading, soiling</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Modules against their datasheet, and ageing over the years</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Recurring faults and inverter efficiency over time</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Sensors and meters checked before the figures are used</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Availability and guarantees on the O&amp;M contract's terms</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr class="grp"><th colspan="3">Battery storage</th></tr>
+          <tr><td>Usable capacity measured on deep discharges, and its fade against the warranty</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Round-trip efficiency including auxiliaries, month by month</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Availability of racks and converters, and the energy not available</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Balance between containers, and the energy it blocks</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Insulation, gas and cabin climate tracked before the protection trips</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
+          <tr><td>Cycles, state-of-charge window and warranty use against the contract limits</td><td class="c"><span class="mk n" aria-label="no">&#10005;</span></td><td class="c"><span class="mk y" aria-label="yes">&#10003;</span></td></tr>
         </tbody>
       </table>
-      <dl class="spec rv">
-        <div><dt>Owners and investors</dt><dd>An independent view of whether the plant and the O&amp;M contractor deliver what was paid for, and what the gap costs.</dd></div>
-        <div><dt>Asset managers</dt><dd>Losses ranked by value, so work goes where it pays, with figures that hold up in discussions with contractors.</dd></div>
-        <div><dt>O&amp;M contractors</dt><dd>Evidence when a loss was not theirs, such as output held back by the grid or the market, and early warning of faults that keep coming back.</dd></div>
-        <div><dt>Buyers</dt><dd>The plant's real track record before signing.</dd></div>
-      </dl>
+      <p class="cmp-note rv">Standard monitoring system: the portal supplied with the plant by the inverter or battery maker or the O&amp;M contractor. Lumina Energy does not replace it; it reads its data.</p>
     </div>
   </div>
 </section>

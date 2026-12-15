@@ -19,7 +19,7 @@
 <link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-14a">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-15a">
 <!--i18n:head-->
 <link rel="alternate" hreflang="en" href="https://lumina-energy.eu/">
 <link rel="alternate" hreflang="da" href="https://lumina-energy.eu/da/">
@@ -116,7 +116,7 @@
         <h3>Technische Due Diligence</h3>
         <p>Technische Due Diligence auf Käufer- und Verkäuferseite für Photovoltaik- und Batteriespeicheranlagen im Betrieb und für Portfolios. Die gesamte Betriebshistorie der Anlage wird mit derselben Methode ausgewertet wie im Performance-Reporting, damit der Käufer vor der Unterschrift weiß, was die Anlage tatsächlich geliefert hat und warum, und nach dem Closing keine Überraschungen erlebt.</p>
         <ul class="scope">
-          <li>Historische Leistung im Vergleich zum Ertragsgutachten und zum tatsächlichen Wetter, Verfügbarkeit und wiederkehrende Fehler</li>
+          <li>Historische Leistung im Vergleich zum Ertragsgutachten und zum tatsächlichen Wetter, mit jedem Ausfall und jedem wiederkehrenden Fehler</li>
           <li>Alterung von Modulen und Batterien, gemessen aus den Betriebsdaten</li>
           <li>Prüfung von O&amp;M- und Lieferverträgen sowie Garantien</li>
           <li>Prüfung von O&amp;M-Organisation, Ersatzteilen und Betriebskosten</li>
@@ -127,10 +127,10 @@
         <h3>O&amp;M-Vertragsberatung</h3>
         <p>Erstellung, Prüfung und Verhandlung von O&amp;M- und Serviceverträgen sowie Vertragsmanagement im Betrieb.</p>
         <ul class="scope">
-          <li>Garantien für Verfügbarkeit und Reaktionszeit, pauschalierter Schadensersatz und Bonusregelungen</li>
-          <li>Berechnungsmethode der Verfügbarkeit und Ausnahmen</li>
+          <li>Garantien für Verfügbarkeit und Reaktionszeiten, mit Berechnungsmethode und Ausschlüssen</li>
+          <li>Vertragsstrafen und Bonusregelungen</li>
           <li>Ausschreibungsunterlagen und Angebotsbewertung</li>
-          <li>Abrechnung der Verfügbarkeit und Bewertung der Leistung des Auftragnehmers</li>
+          <li>Monatliche Prüfung der Zahlen des Dienstleisters und die jährliche Abrechnung</li>
         </ul>
       </article>
       <article class="svc rv">
@@ -140,8 +140,8 @@
           <li>Erwartete gegenüber gelieferter Energie beim tatsächlichen Wetter, mit einer Bewertung je Anlage</li>
           <li>Jeder Verlust verortet, von der Gesamtanlage bis zum einzelnen String, in € bewertet und dem Verantwortlichen zugeordnet</li>
           <li>Langfristige Trends: Modulalterung, Wechselrichterwirkungsgrad, wiederkehrende Fehler, Zuverlässigkeit der Sensoren</li>
-          <li>Verfügbarkeit und die Garantien des O&amp;M-Vertrags</li>
-          <li>Batteriespeicher: gemessene Kapazität, Wirkungsgrad, Verfügbarkeit und Sicherheitssensoren</li>
+          <li>Die Garantien des O&amp;M-Vertrags, geprüft nach den Bedingungen des Vertrags selbst</li>
+          <li>Batteriespeicher: gemessene Kapazität, Wirkungsgrad und Sicherheitssensoren</li>
         </ul>
       </article>
 
@@ -149,7 +149,7 @@
       <dl class="spec rv">
         <div><dt>Unterstützung bei Garantie- und Schadensfällen</dt><dd>Garantieansprüche für Module, Wechselrichter und Batterien sowie Ansprüche gegenüber dem O&amp;M-Dienstleister, erarbeitet aus den Betriebsdaten, einschließlich der Spezifikation von Prüfungen durch Dritte wie Flash-Tests und I-V-Kennlinienmessungen.</dd></div>
         <div><dt>Bestandsaufnahme bei Übernahme</dt><dd>Der Zustand der Anlage an dem Tag, an dem Eigentümer oder O&amp;M-Dienstleister wechseln, damit bestehende Mängel beim Verantwortlichen bleiben.</dd></div>
-        <div><dt>Prüfung von Batteriespeichern</dt><dd>Verfügbarkeit, nutzbare Kapazität und Entwicklung des State of Health, Round-Trip-Wirkungsgrad, Ausfallanalyse und Betrieb innerhalb der Garantiegrenzen.</dd></div>
+        <div><dt>Prüfung von Batteriespeichern</dt><dd>Nutzbare Kapazität und ihr Rückgang, Round-Trip-Wirkungsgrad, Verfügbarkeit von Racks und Umrichtern sowie Betrieb innerhalb der Garantiegrenzen.</dd></div>
         <div><dt>Technisches Asset Management auf Zeit</dt><dd>Teilzeitliche Vertretung bei Vakanzen, Transaktionen oder Umstrukturierungen: Portfolioüberwachung, Steuerung der O&amp;M-Dienstleister, Vertragsmanagement und Berichterstattung an den Eigentümer.</dd></div>
         <div><dt>Übergang vom Bau in den Betrieb</dt><dd>Unterstützung auf Eigentümerseite bei der Übernahme vom EPC-Auftragnehmer, einschließlich Haltepunkten, Mängellisten, Bestandsdokumentation, Garantiebeginn und Abnahmeprüfungen.</dd></div>
         <div><dt>Anforderungen an Monitoring und Daten</dt><dd>Spezifikationen für SCADA und Monitoring, Einrichtung und Prüfung der Sensorik, KPI-Definitionen und Klauseln zum Dateneigentum in Verträgen.</dd></div>
@@ -177,24 +177,30 @@
       <p>Zusätzlich zum Monitoring, das eine Anlage bereits hat.</p>
     </div>
     <div class="body">
-      <p class="lead rv">Ein Monitoringsystem zeigt, was eine Anlage gerade tut, und löst einen Alarm aus, wenn etwas ausfällt. Der größte Teil der Energie, die eine Anlage verliert, löst nie einen Alarm aus. Die Analyse sucht danach in Monaten und Jahren von Betriebsdaten.</p>
-      <table class="cmp rv">
-        <thead><tr><th>Ein Monitoringsystem zeigt</th><th>Die Analyse ergänzt</th></tr></thead>
+      <p class="lead rv">Ein Monitoringsystem zeigt, was eine Anlage gerade tut. Lumina Energy setzt darauf auf und zeigt, was die Anlage verloren hat, warum, und was es wert ist.</p>
+      <table class="mx rv">
+        <thead><tr><th></th><th class="c">Standard-Monitoring</th><th class="c lum">Lumina Energy</th></tr></thead>
         <tbody>
-          <tr><td>Aktuelle Werte und Alarme</td><td>Die Leistung der Anlage über ihre gesamte Betriebshistorie</td></tr>
-          <tr><td>Was jedes Gerät gemessen hat</td><td>Was die Anlage beim tatsächlichen Wetter hätte erzeugen sollen, und die Differenz</td></tr>
-          <tr><td>Fehler, die ein Gerät stoppen</td><td>Verluste, die nie einen Alarm auslösen: schwache Strings, Module unter ihrem Datenblatt, wiederkehrende Abschaltungen, Verschattung, Verschmutzung, driftende Sensoren</td></tr>
-          <tr><td>Energie in kWh</td><td>Jeder Verlust in kWh und €, mit dem Verantwortlichen für seine Behebung</td></tr>
-          <tr><td>Die Sicht eines Herstellers auf seine eigenen Geräte</td><td>Eine Methode für jede Anlage, unabhängig von ihren Komponenten, damit Anlagen vergleichbar sind</td></tr>
-          <tr><td>Ladezustand und Alarme einer Batterie</td><td>Ihre gemessene nutzbare Kapazität, Wirkungsgrad, Verfügbarkeit und Sicherheitssensoren im zeitlichen Verlauf</td></tr>
+          <tr><td>Aktuelle Werte und Alarme</td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td></tr>
+          <tr><td>Produktion und Performance Ratio nach Tag und Monat</td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Was die Anlage beim tatsächlichen Wetter hätte erzeugen sollen</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Jeder Verlust verortet, bis zum einzelnen String</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Jeder Verlust in € bewertet und dem Verantwortlichen zugeordnet</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Verluste, die nie einen Alarm auslösen: schwache Strings, Bypassdioden, Verschattung, Verschmutzung</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Module im Vergleich zu ihrem Datenblatt und ihre Alterung über die Jahre</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Wiederkehrende Fehler und Wechselrichterwirkungsgrad im zeitlichen Verlauf</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Sensoren und Zähler werden geprüft, bevor die Zahlen verwendet werden</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Verfügbarkeit und Garantien nach den Bedingungen des O&amp;M-Vertrags</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr class="grp"><th colspan="3">Batteriespeicher</th></tr>
+          <tr><td>Nutzbare Kapazität, gemessen bei tiefen Entladungen, und ihr Rückgang im Vergleich zur Garantie</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Round-Trip-Wirkungsgrad einschließlich Eigenverbrauch, Monat für Monat</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Verfügbarkeit von Racks und Umrichtern und die nicht verfügbare Energie</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Balance zwischen den Containern und die durch Ungleichgewicht blockierte Energie</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Isolation, Gas und Containerklima überwacht, bevor der Schutz auslöst</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
+          <tr><td>Zyklen, Ladezustandsfenster und Garantieverbrauch im Vergleich zu den Vertragsgrenzen</td><td class="c"><span class="mk n" aria-label="nein">&#10005;</span></td><td class="c"><span class="mk y" aria-label="ja">&#10003;</span></td></tr>
         </tbody>
       </table>
-      <dl class="spec rv">
-        <div><dt>Eigentümer und Investoren</dt><dd>Eine unabhängige Sicht darauf, ob Anlage und O&amp;M-Dienstleister liefern, wofür bezahlt wurde, und was die Differenz kostet.</dd></div>
-        <div><dt>Asset-Manager</dt><dd>Verluste nach ihrem Wert gereiht, damit die Arbeit dorthin geht, wo sie sich lohnt, mit Zahlen, die in Gesprächen mit Dienstleistern standhalten.</dd></div>
-        <div><dt>O&amp;M-Dienstleister</dt><dd>Nachweise, wenn ein Verlust nicht bei ihnen lag, etwa wenn Netz oder Markt die Einspeisung begrenzt haben, und Frühwarnung bei Fehlern, die immer wiederkehren.</dd></div>
-        <div><dt>Käufer</dt><dd>Die tatsächliche Betriebshistorie der Anlage vor der Unterschrift.</dd></div>
-      </dl>
+      <p class="cmp-note rv">Standard-Monitoringsystem: das Portal, das der Wechselrichter- oder Batteriehersteller oder der O&amp;M-Dienstleister mit der Anlage liefert. Lumina Energy ersetzt es nicht, sondern liest seine Daten.</p>
     </div>
   </div>
 </section>
