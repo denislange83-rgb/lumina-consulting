@@ -378,3 +378,35 @@ td.c:nth-child(2) .mk.y{color:var(--cream-2);}
 @media (max-width:380px){ .brand svg{height:36px;} .nav.stuck .brand svg{height:32px;} }
 @media (max-width:350px){ .langmenu summary span{display:none;} .nav{gap:10px;} }
 @media (max-width:900px){ .langs-foot{justify-content:flex-start;} }
+
+/* Services: the three core services side by side, the specialist services in a grid of the same columns (2026-12-15,
+   Denis: services in parallel instead of below each other, to cut scrolling; one page, no sub-pages) */
+#services .svc-head{align-items:baseline; margin-bottom:clamp(30px,3.4vw,46px);}
+#services .svc-head h2{margin:0;}
+#services .svc-head p{margin:0; font-size:15px; line-height:1.7; max-width:52ch;}
+.svcs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px clamp(28px,3.4vw,48px);}
+#services .svc{padding:22px 0 0; margin:0; border-top:1px solid var(--hair-2); border-bottom:0;}
+#services .svc h3{font-size:clamp(21px,1.75vw,24px);}
+#services .svc > p{font-size:15px; line-height:1.65; margin-bottom:18px;}
+#services .scope li{padding:9px 0; font-size:14.5px; line-height:1.5;}
+#services .scope li:first-child{border-top:1px solid var(--hair); padding-top:11px;}
+#services .minor{margin:clamp(44px,4.6vw,62px) 0 0; padding-top:22px; border-top:1px solid var(--hair-2);}
+#services .spec{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px clamp(28px,3.4vw,48px); margin-top:20px;}
+#services .spec div,#services .spec div:first-child{padding:0; border-top:0;}
+#services .spec dd{font-size:14.5px; line-height:1.6;}
+@media (max-width:900px){
+  #services .svc-head{gap:14px;}
+  .svcs{grid-template-columns:1fr; gap:30px;}
+  #services .svc{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); grid-template-rows:auto 1fr; gap:0 32px;}
+  #services .svc h3,#services .svc > p{grid-column:1;}
+  #services .svc .scope{grid-column:2; grid-row:1 / span 2;}
+  #services .scope li:first-child{border-top:0; padding-top:0;}
+  #services .spec{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:640px){   /* phone: one below the other, with the text sizes the page had before */
+  #services .svc{display:block;}
+  #services .svc > p,#services .spec dd{font-size:15px; line-height:1.65;}
+  #services .scope li{padding:10px 0; font-size:15px; line-height:1.55;}
+  #services .scope li:first-child{border-top:1px solid var(--hair); padding-top:11px;}
+  #services .spec{grid-template-columns:1fr; gap:22px;}
+}
