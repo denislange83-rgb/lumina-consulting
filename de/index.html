@@ -19,7 +19,7 @@
 <link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-15d">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-15f">
 <!--i18n:head-->
 <link rel="alternate" hreflang="en" href="https://lumina-energy.eu/">
 <link rel="alternate" hreflang="da" href="https://lumina-energy.eu/da/">
@@ -312,6 +312,164 @@
     </div>
   </div>
 </section>
+
+<!--notes:start-->
+<section class="sec" id="notes">
+  <div class="wrap grid">
+    <div class="side rv">
+      <h2>Fachbeiträge</h2>
+      <p>Kurze Beiträge aus dem Anlagenbetrieb, für Eigentümer und Asset Manager. Die Beiträge sind auf Englisch.</p>
+    </div>
+    <div class="body notes" lang="en" translate="no">
+        <details class="note rv">
+          <summary>A performance ratio of 85&nbsp;% can hide a 5&nbsp;% loss</summary>
+          <div class="note-body">
+            <p>The performance ratio is the figure most owners look at first. It compares the energy a plant delivered with the sunlight that reached its modules. That makes it only as good as the sensor that measured the sunlight, and as the way the ratio is put together.</p>
+            <h4>Where the loss hides</h4>
+            <ul class="scope">
+              <li><b>A dirty or drifting irradiance sensor.</b> If the sensor reads low, the plant seems to have had less sun, and the ratio goes up. Nothing on the plant has improved.</li>
+              <li><b>Averaging instead of summing.</b> A ratio averaged from daily values comes out higher than one calculated from the summed energy and the summed sunlight, by up to a couple of points.</li>
+              <li><b>Hours left out.</b> Some reports count only the hours when every inverter was running. The outages then sit nowhere: not in the ratio, and often not in the availability either.</li>
+              <li><b>Cold weather.</b> Modules work better when they are cold, so the ratio rises in winter and falls in summer by several points without any fault. A good winter figure proves little.</li>
+              <li><b>Clipping.</b> On plants with more DC than AC capacity the ratio drops on sunny days although nothing is broken, and a real fault is harder to see behind it.</li>
+            </ul>
+            <h4>Example</h4>
+            <table class="ntab"><thead><tr><th>Same plant, same year</th><th></th></tr></thead><tbody>
+              <tr><td>Target performance ratio</td><td>85.0&nbsp;%</td></tr>
+              <tr><td>Reported performance ratio</td><td>85.3&nbsp;%</td></tr>
+              <tr><td>Irradiance sensor reads too low by</td><td>5&nbsp;%</td></tr>
+              <tr><td>Real performance ratio</td><td>81.0&nbsp;%</td></tr>
+              <tr><td>Energy missing against the target</td><td>about 5&nbsp;%</td></tr>
+            </tbody></table>
+            <p>The report says the plant is on target. In fact about one kWh in twenty is missing. On a 20&nbsp;MWp plant with about 1,000&nbsp;kWh per kWp a year, that is close to 1,000,000&nbsp;kWh a year.</p>
+            <h4>What I check</h4>
+            <ul class="scope">
+              <li>The sensor against a second source: a second sensor on site, satellite irradiance, or clear-sky days.</li>
+              <li>The cleaning and calibration record of every sensor.</li>
+              <li>That the ratio comes from summed energy and summed sunlight, over all hours above a stated minimum irradiance.</li>
+              <li>Energy in kWh against what the plant should have produced in the actual weather, not only the ratio.</li>
+              <li>Strings and inverters against their neighbours, which needs no irradiance sensor at all.</li>
+            </ul>
+            <p>A ratio is only as honest as the number below the line.</p>
+          </div>
+        </details>
+        <details class="note rv">
+          <summary>The availability exclusions that make an O&amp;M guarantee worth little</summary>
+          <div class="note-body">
+            <p>Most O&amp;M contracts guarantee an availability of 98 or 99&nbsp;%. The number looks strict. Whether it means anything depends on how availability is calculated and what may be left out, and the contractor usually calculates it from data the contractor controls.</p>
+            <h4>Where the guarantee leaks</h4>
+            <ul class="scope">
+              <li><b>Time instead of energy.</b> An hour lost at noon in June counts the same as an hour at seven in the morning in March.</li>
+              <li><b>Only whole inverters count.</b> Strings, combiner boxes and trackers that stop are not counted, so partial outages never reach the figure.</li>
+              <li><b>The clock stops at the response, not at the repair.</b> A technician on site within four hours meets the response time, even if the inverter then stays off for three weeks.</li>
+              <li><b>Waiting is excluded.</b> Time spent waiting for spare parts, the manufacturer or site access is often excluded without a time limit. The longest outages are exactly these.</li>
+              <li><b>Lost communication counts as available.</b> When the data stops, the plant is assumed to run.</li>
+              <li><b>The minimum irradiance is not defined,</b> so which hours count is decided afterwards.</li>
+              <li><b>Averaging across plants.</b> One badly run plant disappears in a portfolio average.</li>
+              <li><b>A low cap on liquidated damages,</b> so missing the target costs less than fixing the cause.</li>
+            </ul>
+            <h4>Example</h4>
+            <table class="ntab"><thead><tr><th>Same plant, same year</th><th>Time-based</th><th>Energy-based</th></tr></thead><tbody>
+              <tr><td>Availability</td><td>99.2&nbsp;%</td><td>98.3&nbsp;%</td></tr>
+              <tr><td>Guarantee</td><td>99.0&nbsp;%</td><td>99.0&nbsp;%</td></tr>
+              <tr><td>Result</td><td>met</td><td>missed</td></tr>
+            </tbody></table>
+            <p>The outages happened on sunny middays, so the energy lost is far larger than the hours suggest. Under a time-based definition the contractor meets the guarantee and no damages are due.</p>
+            <h4>What to write into the contract</h4>
+            <ul class="scope">
+              <li>Availability weighted by energy, or at least by DC capacity, with the minimum irradiance stated, for example 50&nbsp;W/m².</li>
+              <li>Partial outages counted at their share of the DC capacity.</li>
+              <li>Restoration times next to the response times.</li>
+              <li>Exclusions only with evidence, and waiting times excluded for a fixed number of days only.</li>
+              <li>The owner's own access to the raw data, and the right to recalculate the figure independently.</li>
+              <li>Liquidated damages that grow with the shortfall.</li>
+            </ul>
+            <p>The guarantee is worth what its definitions allow. Read them before the number.</p>
+          </div>
+        </details>
+        <details class="note rv">
+          <summary>What a takeover baseline has to record on day one</summary>
+          <div class="note-body">
+            <p>When a plant changes owner, or the O&amp;M contractor changes, every defect found afterwards raises the same question: was it there before? Without a record of the plant's condition on the day of the change, the answer is an argument, and the new party usually pays.</p>
+            <p>A baseline is not a site walk with a camera. Most of it comes from the operating data, and it can be done within days.</p>
+            <h4>What it records</h4>
+            <ol>
+              <li>The full operating history, exported and stored by the owner: string, inverter, irradiance and meter data. Monitoring portals are often switched off or reset when the contractor changes, and the history goes with them.</li>
+              <li>Performance over the last one to two years: energy against what the plant should have produced in the actual weather, availability, and the recurring faults per device.</li>
+              <li>Every string that is off or weak, located on the site plan, including suspected bypass diode faults.</li>
+              <li>Modules against their datasheet, as the starting point for ageing and for any later warranty claim.</li>
+              <li>Inverter efficiency and fault history, and the firmware installed.</li>
+              <li>Sensors and meters: calibration dates, whether the sensors agree with each other, and the meter's units and multipliers.</li>
+              <li>Open defects, punch-list items and warranty claims, with the warranty start dates.</li>
+              <li>Spare parts on site, and whether the as-built documents and string plans match the field.</li>
+              <li>For a battery: measured capacity, round-trip efficiency, racks or converters offline, and cycles used against the warranty.</li>
+            </ol>
+            <h4>How it is used</h4>
+            <ul class="scope">
+              <li>Both parties sign it, with the data export attached.</li>
+              <li>The purchase or O&amp;M contract refers to it as the condition at handover.</li>
+              <li>Defects on the list stay with the party that had them.</li>
+            </ul>
+            <p>An export on day one takes hours. Without it, the argument later takes months.</p>
+          </div>
+        </details>
+        <details class="note rv">
+          <summary>A battery's state of health is not its measured capacity</summary>
+          <div class="note-body">
+            <p>The state of health shown by the battery's management system looks like a measurement. It is an estimate: the manufacturer's model of how far the cells have aged, usually as a share of their nameplate capacity. It is corrected now and then, and it says little about what the owner actually sells, which is energy at the grid connection.</p>
+            <h4>What sits between the state of health and the energy you can sell</h4>
+            <ul class="scope">
+              <li><b>Racks or converters offline.</b> The cells may be healthy, but they deliver nothing.</li>
+              <li><b>Imbalance between racks and containers.</b> The weakest one ends the discharge, and the energy left in the others stays blocked.</li>
+              <li><b>The state-of-charge window.</b> The management system may stop early, especially when its own state-of-charge estimate is off near full or near empty.</li>
+              <li><b>Losses on the way.</b> Conversion, transformer and auxiliaries such as cooling and heating. For a utility battery, a full round trip typically returns between about 83 and 88&nbsp;% at the grid connection.</li>
+              <li><b>Cold.</b> In a Nordic winter, a battery without enough heating gives noticeably less.</li>
+            </ul>
+            <h4>Example</h4>
+            <table class="ntab"><thead><tr><th>Battery with 40 racks</th><th></th></tr></thead><tbody>
+              <tr><td>State of health shown</td><td>97&nbsp;%</td></tr>
+              <tr><td>2 of 40 racks offline</td><td>× 95&nbsp;%</td></tr>
+              <tr><td>Energy blocked by imbalance</td><td>× 97&nbsp;%</td></tr>
+              <tr><td>Usable share of the nameplate capacity</td><td>about 89&nbsp;%</td></tr>
+            </tbody></table>
+            <p>The display says 97&nbsp;%. The owner can use about 89&nbsp;% of the nameplate capacity, before any conversion losses.</p>
+            <h4>What I measure</h4>
+            <ul class="scope">
+              <li>Energy delivered at the grid connection on every deep discharge, not only in a yearly test, with power and temperature taken into account.</li>
+              <li>Its fade against the warranty curve, cycle by cycle.</li>
+              <li>Round-trip efficiency with its basis stated: at the battery or at the grid connection, with or without auxiliaries.</li>
+              <li>Energy not available because of offline racks and converters, and energy blocked by imbalance, each valued in €.</li>
+            </ul>
+            <p>Capacity warranties are usually settled on a defined capacity test, not on the display. Keep your own record before you need it.</p>
+          </div>
+        </details>
+        <details class="note rv">
+          <summary>What snow and low sun do to the figures of Nordic plants</summary>
+          <div class="note-body">
+            <p>Nordic plants are judged with the same figures as plants in Spain. Several of those figures behave differently this far north. Read without that in mind, they point to faults that are not there and hide some that are.</p>
+            <h4>What changes</h4>
+            <ul class="scope">
+              <li><b>Winter produces little.</b> November to February together bring only a small part of the year's energy. A poor performance ratio in December can cost less energy than a single sunny day in May produces.</li>
+              <li><b>Low sun.</b> At low sun angles the irradiance sensor is less accurate and the inverters run at part load, so daily ratios scatter widely. Rows shade each other in the morning and evening, which looks like a set of weak strings and comes back every winter. That is the design, not a fault.</li>
+              <li><b>Snow.</b> Covered modules produce nothing while a heated or steeper sensor still measures sunlight. The ratio collapses and availability counts an outage, although nothing is broken. Snow that slides off unevenly leaves single rows covered, which looks like a string fault.</li>
+              <li><b>Cold.</b> Modules work better when cold, so an uncorrected performance ratio is high in winter and lower in summer, by several points. A good winter figure proves little, and a summer dip may be temperature.</li>
+              <li><b>Long summer days.</b> A fixed production window such as 06:00 to 20:00 cuts off energy produced early and late in June, and counts dark hours in December.</li>
+            </ul>
+            <h4>What I do</h4>
+            <ul class="scope">
+              <li>Judge winter on energy in kWh, not on ratios.</li>
+              <li>Flag snow days from the data and keep them apart from faults, in the analysis and in the contract.</li>
+              <li>Compare strings and inverters against their neighbours on clear days.</li>
+              <li>Use monthly expectations from the yield study, corrected for the actual weather and temperature.</li>
+              <li>Set the production window from irradiance or from the plant's own peers, not from the clock.</li>
+            </ul>
+            <p>A Nordic plant needs a Nordic reading of its figures. Don't judge the O&amp;M contractor on December.</p>
+          </div>
+        </details>
+    </div>
+  </div>
+</section>
+<!--notes:end-->
 
 <section class="sec" id="contact">
   <div class="wrap grid">
