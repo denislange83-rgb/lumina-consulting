@@ -441,6 +441,8 @@ td.c:nth-child(2) .mk.y{color:var(--cream-2);}
 .ntab th:not(:first-child),.ntab td:not(:first-child){text-align:right; white-space:nowrap; padding-left:18px;}
 .ntab td{padding:8px 0; border-top:1px solid var(--hair); color:var(--cream-2);}
 .ntab td:not(:first-child){color:var(--cream);}
+.note-pdf{margin:18px 0 0; font-size:15px;}
+.note-pdf a::before{content:"\2193"; display:inline-block; margin-right:8px; color:var(--gold); text-decoration:none;}
 @media (max-width:560px){ .note-body{padding-left:0;} .notes summary{padding-left:0;} .notes summary::before{position:static; display:block; margin-bottom:6px;} }
 @media print{ .notes details > :not(summary){display:block;} .note-body p,.note-body li,.ntab td{color:#1F1B17;} }
 @media (prefers-reduced-motion:reduce){ .notes summary{transition:none;} }
