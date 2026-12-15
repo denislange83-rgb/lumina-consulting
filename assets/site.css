@@ -180,8 +180,8 @@ td.c:nth-child(2) .mk.y{color:var(--cream-2);}
 .foot .brand svg{height:46px; opacity:.85;}
 .foot p{margin:0; text-align:right;}
 
-@media (max-width:1180px){
-  .navlinks{gap:22px;}   /* seven links: tighter spacing so Contact stays on screen down to 901px */
+@media (max-width:1440px){
+  .navlinks{gap:22px;}   /* seven section links (Analysis and Media added 2026-12-15): tighter spacing before the row runs out of room */
 }
 @media (max-width:1000px){
   .navlinks{gap:16px;}   /* keeps the two buttons inside the page margin between 901 and 1000px */
@@ -352,11 +352,13 @@ td.c:nth-child(2) .mk.y{color:var(--cream-2);}
 .langs-foot{display:flex; justify-content:flex-end; margin-top:12px;}
 .i18n-note{margin:18px 0 0; max-width:60ch;}
 /* The section links give way to the compact bar (language menu, Client login, Contact) where the row no longer fits.
-   Measured with the fonts loaded: English up to 1050px, Danish up to 1070px, German and Spanish up to 1170px. */
-@media (max-width:1280px) and (min-width:1171px){ html[lang="de"] .navlinks,html[lang="es"] .navlinks{gap:22px;} }
-@media (max-width:1050px){ .navlinks > a:not(.contact):not(.login){display:none;} .navlinks{gap:22px;} }
-@media (max-width:1070px){ html[lang="da"] .navlinks > a:not(.contact):not(.login){display:none;} html[lang="da"] .navlinks{gap:22px;} }
-@media (max-width:1170px){
+   Measured 2026-12-15 with the fonts loaded and seven section links: at gap 22px the row fits down to 1200px in English
+   and 1220px in Danish; German and Spanish get gap 16px below 1340px and fit down to 1250px and 1270px, so a 1280px
+   laptop keeps the full menu in every language. */
+@media (max-width:1340px){ html[lang="de"] .navlinks,html[lang="es"] .navlinks{gap:16px;} }
+@media (max-width:1210px){ .navlinks > a:not(.contact):not(.login){display:none;} .navlinks{gap:22px;} }
+@media (max-width:1230px){ html[lang="da"] .navlinks > a:not(.contact):not(.login){display:none;} html[lang="da"] .navlinks{gap:22px;} }
+@media (max-width:1270px){
   html[lang="de"] .navlinks > a:not(.contact):not(.login),html[lang="es"] .navlinks > a:not(.contact):not(.login){display:none;}
   html[lang="de"] .navlinks,html[lang="es"] .navlinks{gap:22px;}
 }
